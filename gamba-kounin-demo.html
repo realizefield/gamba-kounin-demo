@@ -849,8 +849,7 @@
   function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
   function $(id){ return document.getElementById(id); }
 
-  /* ===== 開始日の記録（?reset=1 で最初からやり直せます：確認用） ===== */
-  if (/[?&]reset=1/.test(location.search)) { lsDel(KEY_START); lsDel(KEY_TOKEN); }
+  /* ===== 開始日の記録（体験は1回限りのため、やり直しの仕組みは置きません） ===== */
   if (/[?&]from=limit/.test(location.search)) { var ln = document.getElementById('limitNote'); if (ln) ln.className += ' show'; }
   var start = parseInt(lsGet(KEY_START), 10);
   var storageOK = true;
